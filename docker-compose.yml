@@ -1,0 +1,60 @@
+services:
+  restme_example_app:
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
+    container_name: restme_example
+    command: /bin/bash
+    tty: true
+    volumes:
+      - .:/var/www/restme_example
+    ports:
+      - "3000:3000"
+    depends_on:
+      - restme_example_redis
+      - restme_example_postgres
+    mem_limit: 1024mb
+
+  restme_example_postgres:
+    image: postgres:15.8-alpine
+    container_name: restme_example_postgres
+    volumes:
+      - postgres_db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    mem_limit: 512mb
+    restart: unless-stopped
+    environment:
+      - POSTGRES_PASSWORD=password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  restme_example_redis:
+    image: redis:7.2-alpine
+    container_name: restme_example_redis
+    ports:
+      - "6390:6379"
+    volumes:
+      - redis:/data
+    mem_limit: 128mb
+
+  restme_example_sidekiq:
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
+    container_name: restme_example_sidekiq
+    command: bundle exec sidekiq
+    volumes:
+      - .:/var/www/restme_example
+    env_file:
+      - ".env"
+    depends_on:
+      - restme_example_redis
+    mem_limit: 800mb
+volumes:
+  app:
+  postgres_db:
+  redis:
