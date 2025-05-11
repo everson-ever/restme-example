@@ -85,6 +85,7 @@ GEM
     brakeman (7.0.2)
       racc
     builder (3.3.0)
+    byebug (12.0.0)
     capybara (3.40.0)
       addressable
       matrix
@@ -251,6 +252,7 @@ GEM
     regexp_parser (2.10.0)
     reline (0.6.1)
       io-console (~> 0.5)
+    restme (0.0.36)
     rexml (3.4.1)
     rubocop (1.75.5)
       json (~> 2.3)
@@ -357,6 +359,7 @@ PLATFORMS
 DEPENDENCIES
   bootsnap
   brakeman
+  byebug
   capybara
   debug
   dotenv-rails (~> 3.1.2)
@@ -367,6 +370,7 @@ DEPENDENCIES
   propshaft
   puma (>= 5.0)
   rails (~> 8.0.2)
+  restme
   rubocop-rails-omakase
   selenium-webdriver
   solid_cable
